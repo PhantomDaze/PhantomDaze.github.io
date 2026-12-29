@@ -2,6 +2,8 @@ import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import * as fs from "node:fs";
 import type { APIContext, GetStaticPaths } from "astro";
+// satori 0.35.2 的 ESM 入口依赖 CJS 的 __dirname，会导致 Astro 构建失败。
+// 因此 package.json 固定为 0.35.1；升级 satori 后需要重新验证 OG 图片生成。
 import satori from "satori";
 import sharp from "sharp";
 
